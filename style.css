@@ -63,6 +63,16 @@ small, footer { color: var(--muted); font-size: 13px; }
 .late { color: #923821; }
 li button, footer button { border: none; background: transparent; }
 :focus-visible { outline: 3px solid #795591; outline-offset: 2px; }
+dialog {
+  width: min(420px, calc(100% - 32px));
+  padding: 24px;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+dialog::backdrop { background: #27232b66; }
+#edit-form { grid-template-columns: minmax(0, 1fr); margin-top: 16px; }
+#edit-form .actions { justify-content: flex-end; }
 @media (max-width: 620px) {
   body::before { background-size: auto 52vh; background-position: center top; }
   header { min-height: 22vh; }

@@ -33,5 +33,16 @@
       </section>
     </div>
   </main>
+  <dialog id="edit-dialog" aria-labelledby="edit-heading">
+    <h2 id="edit-heading">编辑待办</h2>
+    <form id="edit-form">
+      <label>待办事项<input id="edit-title" required autofocus></label>
+      <label>截止日期<input id="edit-date" type="date"></label>
+      <div class="actions">
+        <button id="edit-cancel" type="button">取消</button>
+        <button class="primary" type="submit">保存</button>
+      </div>
+    </form>
+  </dialog>
 </body>
 </html>

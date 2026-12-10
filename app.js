@@ -1,6 +1,10 @@
 const $ = selector => document.querySelector(selector);
 const titleInput = $('#title');
 const dateInput = $('#date');
+const editDialog = $('#edit-dialog');
+const editTitle = $('#edit-title');
+const editDate = $('#edit-date');
+let editedTask;
 let tasks = [
   {title:'整理本周的学习计划', date:'', done:false},
   {title:'复习 Git 分支与合并', date:'', done:false},
@@ -16,7 +20,7 @@ function draw() {
   today.setHours(0, 0, 0, 0);
   for (const task of tasks) {
     const row = document.createElement('li');
-    row.innerHTML = '<label><input type="checkbox"><span></span></label><small></small><button type="button">删除</button>';
+    row.innerHTML = '<label><input type="checkbox"><span></span></label><small></small><div class="actions"><button class="edit" type="button">编辑</button><button class="delete" type="button">删除</button></div>';
     const check = row.querySelector('input');
     check.checked = task.done;
     check.onchange = () => { task.done = check.checked; saveAndDraw(); };
@@ -25,7 +29,14 @@ function draw() {
     const date = row.querySelector('small');
     date.textContent = (overdue ? '已逾期 · ' : '') + task.date;
     if (overdue) date.className = 'late';
-    row.querySelector('button').onclick = () => { tasks.splice(tasks.indexOf(task), 1); saveAndDraw(); };
+    row.querySelector('.edit').onclick = () => {
+      editedTask = task;
+      editTitle.value = task.title;
+      editDate.value = task.date;
+      editDialog.showModal();
+      editTitle.select();
+    };
+    row.querySelector('.delete').onclick = () => { tasks.splice(tasks.indexOf(task), 1); saveAndDraw(); };
     list.append(row);
   }
   if (!tasks.length) list.textContent = '清单为空，可以添加第一项待办。';
@@ -43,7 +54,24 @@ function sortTasks() {
   });
 }
 
-$('form').onsubmit = event => {
+$('#edit-cancel').onclick = () => editDialog.close();
+$('#edit-form').onsubmit = event => {
+  event.preventDefault();
+  const title = editTitle.value.trim();
+  if (!title) {
+    editTitle.value = '';
+    editTitle.reportValidity();
+    return;
+  }
+  editedTask.title = title;
+  editedTask.date = editDate.value;
+  if (direction) sortTasks();
+  editDialog.close();
+  saveAndDraw();
+  document.querySelectorAll('li .edit')[tasks.indexOf(editedTask)].focus();
+};
+
+$('main form').onsubmit = event => {
   event.preventDefault();
   const title = titleInput.value.trim();
   if (!title) { titleInput.value = ''; titleInput.reportValidity(); return; }
