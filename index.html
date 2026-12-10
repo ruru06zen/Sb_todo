@@ -1,7 +1,34 @@
 <!doctype html>
-<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>轩的待办</title><link rel="stylesheet" href="style.css">
-<main><header><span class="mark" aria-hidden="true">✓</span><h1>轩的待办</h1></header>
-<form><label>待办事项<input id="title" placeholder="输入一个待办事项" required autocomplete="off"></label><label>截止日期<input id="date" type="date"></label><button class="primary">＋ 添加</button></form>
-<section><h2>待办清单</h2><div class="actions"><button id="sort">按截止日期 ↑</button><button id="finish">全部完成</button></div></section>
-<ul></ul><footer><output aria-live="polite"></output><button id="clear">清空已完成</button></footer></main><script src="app.js"></script></html>
-
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="轩的待办，记录事项、安排截止日期并追踪完成进度。">
+  <title>轩的待办</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header><h1>轩的待办</h1></header>
+    <div class="panel">
+      <form>
+        <label>待办事项<input id="title" placeholder="输入一个待办事项" required autocomplete="off"></label>
+        <label>截止日期<input id="date" type="date"></label>
+        <button class="primary" type="submit">＋ 添加</button>
+      </form>
+      <section aria-labelledby="list-title">
+        <div class="toolbar">
+          <h2 id="list-title">待办清单</h2>
+          <div class="actions">
+            <button id="sort">按截止日期排序</button>
+            <button id="finish">全部完成</button>
+          </div>
+        </div>
+        <ul></ul>
+        <footer><output aria-live="polite"></output><button id="clear">清空已完成</button></footer>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
