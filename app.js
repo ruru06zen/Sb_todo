@@ -1,6 +1,7 @@
 const $ = selector => document.querySelector(selector);
 const titleInput = $('#title');
 const dateInput = $('#date');
+const pageTitle = $('#page-title');
 const editDialog = $('#edit-dialog');
 const editTitle = $('#edit-title');
 const editDate = $('#edit-date');
@@ -103,7 +104,7 @@ const storageKey = 'xuan-todo:v1:' + location.pathname.replace(/index\.html$/, '
 function saveAndDraw() {
   draw();
   try {
-    localStorage.setItem(storageKey, JSON.stringify({tasks, direction}));
+    localStorage.setItem(storageKey, JSON.stringify({tasks, direction, pageTitle: pageTitle.value.trim() || '我的待办'}));
   } catch {
     $('output').textContent += ' · 本次修改未能保存到浏览器';
   }
@@ -117,7 +118,23 @@ function restore() {
     typeof task.done === 'boolean')) throw new Error('清单格式异常');
   tasks = saved.tasks;
   direction = [-1, 1].includes(saved.direction) ? saved.direction : 0;
+  if (typeof saved.pageTitle === 'string' && saved.pageTitle.trim()) {
+    pageTitle.value = saved.pageTitle.trim();
+    document.title = pageTitle.value;
+  }
 }
+
+pageTitle.addEventListener('change', () => {
+  pageTitle.value = pageTitle.value.trim() || '我的待办';
+  document.title = pageTitle.value;
+  saveAndDraw();
+});
+pageTitle.addEventListener('keydown', event => {
+  if (event.key === 'Enter' && !event.isComposing) {
+    event.preventDefault();
+    pageTitle.blur();
+  }
+});
 
 try {
   restore();

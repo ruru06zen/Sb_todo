@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="轩的待办，记录事项、安排截止日期并追踪完成进度。">
-  <title>轩的待办</title>
+  <meta name="description" content="记录事项、安排截止日期并追踪完成进度。">
+  <title>我的待办</title>
   <link rel="stylesheet" href="./style.css">
   <script src="./app.js" defer></script>
 </head>
@@ -14,7 +14,8 @@
       <p class="hero-line" lang="en">We Make<br><em>Creative Things</em></p>
     </header>
     <div class="panel">
-      <h1>轩的待办</h1>
+      <h1><label for="page-title" class="visually-hidden">页面标题</label><input id="page-title" value="我的待办" maxlength="60" aria-describedby="title-hint"></h1>
+      <p id="title-hint" class="title-hint">点击标题即可修改</p>
       <form>
         <label>待办事项<input id="title" placeholder="输入一个待办事项" required autocomplete="off"></label>
         <label>截止日期<input id="date" type="date"></label>

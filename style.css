@@ -32,7 +32,11 @@ header { display: grid; place-items: center; min-height: clamp(150px, 29vh, 310p
   border-radius: .08em;
   background: rgb(217 210 209 / 48%);
 }
-h1 { margin: 0 0 20px; font: 600 clamp(26px, 3vw, 34px)/1.2 "Songti SC", SimSun, serif; }
+h1 { margin: 0; font: 600 clamp(26px, 3vw, 34px)/1.2 "Songti SC", SimSun, serif; }
+#page-title { width: 100%; padding: 4px 0; border: 0; border-bottom: 1px solid transparent; background: transparent; font: inherit; }
+#page-title:hover, #page-title:focus { border-bottom-color: var(--line); }
+.title-hint { margin: 2px 0 20px; color: var(--muted); font-size: 13px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 h2 { margin: 0; font-size: 22px; }
 .panel {
   padding: clamp(18px, 4vw, 40px);
