@@ -1,7 +1,7 @@
 const $ = selector => document.querySelector(selector);
 const titleInput = $('#title');
 const dateInput = $('#date');
-const tasks = [
+let tasks = [
   {title:'整理本周的学习计划', date:'', done:false},
   {title:'复习 Git 分支与合并', date:'', done:false},
   {title:'创建我的第一份待办清单', date:'', done:true}
@@ -9,6 +9,7 @@ const tasks = [
 let direction = 0;
 
 function draw() {
+  $('#sort').textContent = direction === 0 ? '按截止日期排序' : '截止日期 ' + (direction === 1 ? '↑' : '↓');
   const list = $('ul');
   list.replaceChildren();
   const today = new Date();
@@ -18,13 +19,13 @@ function draw() {
     row.innerHTML = '<label><input type="checkbox"><span></span></label><small></small><button type="button">删除</button>';
     const check = row.querySelector('input');
     check.checked = task.done;
-    check.onchange = () => { task.done = check.checked; draw(); };
+    check.onchange = () => { task.done = check.checked; saveAndDraw(); };
     row.querySelector('span').textContent = task.title;
     const overdue = task.date && !task.done && new Date(task.date + 'T00:00:00') < today;
     const date = row.querySelector('small');
     date.textContent = (overdue ? '已逾期 · ' : '') + task.date;
     if (overdue) date.className = 'late';
-    row.querySelector('button').onclick = () => { tasks.splice(tasks.indexOf(task), 1); draw(); };
+    row.querySelector('button').onclick = () => { tasks.splice(tasks.indexOf(task), 1); saveAndDraw(); };
     list.append(row);
   }
   if (!tasks.length) list.textContent = '清单为空，可以添加第一项待办。';
@@ -50,15 +51,15 @@ $('form').onsubmit = event => {
   if (direction) sortTasks();
   event.target.reset();
   titleInput.focus();
-  draw();
+  saveAndDraw();
 };
 $('#sort').onclick = () => {
   direction = direction === 1 ? -1 : 1;
   sortTasks();
-  $('#sort').textContent = '截止日期 ' + (direction === 1 ? '↑' : '↓');
-  draw();
+
+  saveAndDraw();
 };
-$('#finish').onclick = () => { tasks.forEach(task => task.done = true); draw(); };
+$('#finish').onclick = () => { tasks.forEach(task => task.done = true); saveAndDraw(); };
 
 function updateClearButton(done) {
   $('#clear').disabled = done === 0;
@@ -67,7 +68,33 @@ $('#clear').onclick = () => {
   for (let i = tasks.length - 1; i >= 0; i--) {
     if (tasks[i].done) tasks.splice(i, 1);
   }
-  draw();
+  saveAndDraw();
 };
-draw();
+const storageKey = 'xuan-todo:v1:' + location.pathname.replace(/index\.html$/, '');
 
+function saveAndDraw() {
+  draw();
+  try {
+    localStorage.setItem(storageKey, JSON.stringify({tasks, direction}));
+  } catch {
+    $('output').textContent += ' · 本次修改未能保存到浏览器';
+  }
+}
+
+function restore() {
+  const saved = JSON.parse(localStorage.getItem(storageKey));
+  if (saved === null) return;
+  if (!Array.isArray(saved.tasks) || !saved.tasks.every(task =>
+    task && typeof task.title === 'string' && typeof task.date === 'string' &&
+    typeof task.done === 'boolean')) throw new Error('清单格式异常');
+  tasks = saved.tasks;
+  direction = [-1, 1].includes(saved.direction) ? saved.direction : 0;
+}
+
+try {
+  restore();
+  draw();
+} catch {
+  draw();
+  $('output').textContent += ' · 无法读取本地清单';
+}
