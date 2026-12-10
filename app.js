@@ -60,5 +60,14 @@ $('#sort').onclick = () => {
 };
 $('#finish').onclick = () => { tasks.forEach(task => task.done = true); draw(); };
 
-function updateClearButton() {}
+function updateClearButton(done) {
+  $('#clear').disabled = done === 0;
+}
+$('#clear').onclick = () => {
+  for (let i = tasks.length - 1; i >= 0; i--) {
+    if (tasks[i].done) tasks.splice(i, 1);
+  }
+  draw();
+};
 draw();
+
